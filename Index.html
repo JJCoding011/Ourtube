@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171719">
+  <meta name="description" content="OURTUBE — Your personal video platform.">
+  <title>OURTUBE</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#" class="brand">
+      <span class="brand-icon">▶</span>
+      OUR<span>TUBE</span>
+    </a>
+
+    <form id="search-form" class="search">
+      <input id="search-input" type="search"
+        placeholder="Search videos..." aria-label="Search videos">
+      <button type="submit">⌕</button>
+    </form>
+
+    <button class="primary" id="add-open">＋ Add video</button>
+  </header>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <nav>
+        <button class="nav-item active" data-view="home">⌂ Home</button>
+        <button class="nav-item" data-view="library">▣ Library</button>
+        <button class="nav-item" data-view="favorites">♡ Favorites</button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="eyebrow">YOUR SPACE</span>
+        <p>Your personal home for videos you own or are permitted to use.</p>
+      </div>
+
+      <div class="sidebar-footer">OURTUBE <span>v1.0</span></div>
+    </aside>
+
+    <main class="main">
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">WELCOME TO OURTUBE</p>
+          <h1 id="page-title">Find something to watch.</h1>
+          <p class="welcome-copy">Your videos. Your library. Your platform.</p>
+        </div>
+        <div class="welcome-icon">▶</div>
+      </section>
+
+      <section class="toolbar">
+        <div class="categories" id="category-list">
+          <button class="chip selected" data-category="All">All</button>
+          <button class="chip" data-category="Music">Music</button>
+          <button class="chip" data-category="Learning">Learning</button>
+          <button class="chip" data-category="Entertainment">Entertainment</button>
+          <button class="chip" data-category="Other">Other</button>
+        </div>
+
+        <label class="sort-label">
+          Sort:
+          <select id="sort-select">
+            <option value="newest">Recently added</option>
+            <option value="title">Title A–Z</option>
+          </select>
+        </label>
+      </section>
+
+      <section id="video-grid" class="video-grid"></section>
+
+      <section id="empty-state" class="empty-state" hidden>
+        <div class="empty-icon">▧</div>
+        <h2 id="empty-title">Your library is ready.</h2>
+        <p id="empty-copy">
+          Add a video file or a direct video link you are permitted to use.
+        </p>
+        <button class="primary" id="empty-add">
+          ＋ Add your first video
+        </button>
+      </section>
+
+    </main>
+  </div>
+
+  <dialog id="add-dialog" class="dialog">
+    <form id="add-form" class="dialog-card">
+
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">GROW YOUR LIBRARY</p>
+          <h2>Add a video</h2>
+        </div>
+        <button type="button" class="icon-button" id="add-close">×</button>
+      </div>
+
+      <label>
+        Video title
+        <input id="video-title" required maxlength="90"
+          placeholder="Give your video a title">
+      </label>
+
+      <label>
+        Category
+        <select id="video-category">
+          <option>Music</option>
+          <option>Learning</option>
+          <option>Entertainment</option>
+          <option>Other</option>
+        </select>
+      </label>
+
+      <div class="input-divider">CHOOSE A VIDEO SOURCE</div>
+
+      <label>
+        Upload a video file
+        <input id="video-file" type="file"
+          accept="video/mp4,video/webm,video/ogg">
+        <small>Local files are available only during the current browser session.</small>
+      </label>
+
+      <label>
+        Or paste a direct video URL
+        <input id="video-url" type="url"
+          placeholder="https://example.com/video.mp4">
+        <small>Use a direct media link you own or are allowed to use.</small>
+      </label>
+
+      <p id="form-error" class="form-error"></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="secondary" id="cancel-add">Cancel</button>
+        <button type="submit" class="primary">Add to library</button>
+      </div>
+
+    </form>
+  </dialog>
+
+  <dialog id="player-dialog" class="dialog player-dialog">
+    <div class="player-card">
+
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">NOW PLAYING</p>
+          <h2 id="player-title">Video</h2>
+        </div>
+        <button class="icon-button" id="player-close">×</button>
+      </div>
+
+      <video id="video-player" controls playsinline></video>
+
+      <p class="player-hint">
+        Playback is provided by the video source.
+      </p>
+
+    </div>
+  </dialog>
+
+  <footer class="mobile-footer">
+    OURTUBE — Made for your own video collection.
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
