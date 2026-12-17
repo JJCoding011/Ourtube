@@ -1,0 +1,12 @@
+
+{
+  "name": "OURTUBE",
+  "short_name": "OURTUBE",
+  "description": "Your personal video platform",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111113",
+  "theme_color": "#171719",
+  "orientation": "any"
+}
